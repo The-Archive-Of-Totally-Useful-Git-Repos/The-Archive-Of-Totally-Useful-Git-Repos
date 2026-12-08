@@ -9,8 +9,8 @@
       content="A community-built archive of GitHub repositories worth remembering.">
     <title>The Archive of Totally Useful Git Repos</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-    <link rel="stylesheet" href="./styles.css?v=3">
-    <script type="module" src="./app.js?v=3"></script>
+    <link rel="stylesheet" href="./styles.css?v=4">
+    <script type="module" src="./app.js?v=4"></script>
   </head>
   <body>
     <a class="skip-link" href="#archive">Skip to the archive</a>
@@ -219,10 +219,10 @@
           <article class="step-card">
             <span class="step-number">01</span>
             <div>
-              <h3>Leave a breadcrumb</h3>
+              <h3>Prepare a catalogue edit</h3>
               <p>
-                Choose a shelf, paste a public GitHub URL, and tell us why it
-                belongs. You need a GitHub account to submit the request.
+                Choose a shelf, paste a GitHub URL, and tell us why it belongs.
+                The site prepares the catalogue change for you.
               </p>
             </div>
             <span class="step-arrow" aria-hidden="true">↗</span>
@@ -230,10 +230,11 @@
           <article class="step-card">
             <span class="step-number">02</span>
             <div>
-              <h3>Actions opens a real PR</h3>
+              <h3>Create a pull request on GitHub</h3>
               <p>
-                Additions and removal requests update the structured catalogue.
-                Nothing changes on the site until a PR is merged.
+                The form opens GitHub's file editor with the updated catalogue
+                ready to paste. Choose “Propose changes” to create a PR — no
+                issue is opened.
               </p>
             </div>
             <span class="step-arrow" aria-hidden="true">↗</span>
@@ -241,10 +242,10 @@
           <article class="step-card">
             <span class="step-number">03</span>
             <div>
-              <h3>Org members keep it good</h3>
+              <h3>Org members review it</h3>
               <p>
-                A required approval check gates every change. A lightweight
-                daily check greys out repositories no longer public.
+                Catalogue checks run on the PR. Organization members review and
+                approve changes; the site updates after a merge.
               </p>
             </div>
             <span class="step-arrow" aria-hidden="true">↗</span>
@@ -326,63 +327,98 @@
           ×
         </button>
         <p class="eyebrow" id="dialog-eyebrow">
-          <span class="eyebrow-dot"></span> COMMUNITY REQUEST
+          <span class="eyebrow-dot"></span> PULL REQUEST
         </p>
         <h2 id="dialog-title">Add a good one.</h2>
-        <p class="dialog-intro" id="dialog-intro">
-          Choose a shelf and share the repository URL. We'll prepare a GitHub
-          request; after you submit it, Actions opens a pull request for
-          organization members to review.
-        </p>
+        <div id="request-fields">
+          <p class="dialog-intro" id="dialog-intro">
+            Choose a shelf and share the repository URL. We'll open GitHub's
+            file editor with your catalogue change ready to propose as a pull
+            request — no issue is created.
+          </p>
 
-        <div class="form-field field-category" id="category-field">
-          <label for="request-category">Choose a category <span>*</span></label>
-          <select id="request-category" name="category" required>
-            <option value="" disabled selected>
-              Select one of the five shelves
-            </option>
-          </select>
+          <div class="form-field field-category" id="category-field">
+            <label for="request-category">Choose a category <span>*</span></label>
+            <select id="request-category" name="category" required>
+              <option value="" disabled selected>
+                Select one of the five shelves
+              </option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="request-url">GitHub repository URL <span>*</span></label>
+            <input
+              id="request-url"
+              name="url"
+              type="url"
+              placeholder="https://github.com/owner/repo"
+              autocomplete="url"
+              maxlength="200"
+              required>
+            <small
+              >Use the repository's main page — not a file or issue link.</small
+            >
+          </div>
+          <div class="form-field" id="reason-field">
+            <label for="request-reason" id="reason-label"
+              >Why is it worth keeping?
+              <span class="optional-label">OPTIONAL</span></label
+            >
+            <textarea
+              id="request-reason"
+              name="reason"
+              rows="3"
+              maxlength="280"
+              placeholder="A sentence is plenty."
+            ></textarea>
+          </div>
+          <p class="form-error" id="request-error" role="alert" hidden></p>
+          <div class="dialog-note">
+            <span aria-hidden="true">↗</span> Submitting opens GitHub's
+            catalogue editor. Sign in, paste the prepared JSON, and choose
+            “Propose changes” to create a pull request.
+          </div>
+          <div class="form-actions">
+            <button class="button button-quiet" type="button" data-close-dialog>
+              Cancel
+            </button>
+            <button class="button button-dark" id="request-submit" type="submit">
+              Open GitHub editor <span aria-hidden="true">↗</span>
+            </button>
+          </div>
         </div>
-        <div class="form-field">
-          <label for="request-url">GitHub repository URL <span>*</span></label>
-          <input
-            id="request-url"
-            name="url"
-            type="url"
-            placeholder="https://github.com/owner/repo"
-            autocomplete="url"
-            maxlength="200"
-            required>
-          <small
-            >Use the repository's main page — not a file or issue link.</small
-          >
-        </div>
-        <div class="form-field" id="reason-field">
-          <label for="request-reason" id="reason-label"
-            >Why is it worth keeping?
-            <span class="optional-label">OPTIONAL</span></label
-          >
-          <textarea
-            id="request-reason"
-            name="reason"
-            rows="3"
-            maxlength="280"
-            placeholder="A sentence is plenty."
-          ></textarea>
-        </div>
-        <div class="dialog-note">
-          <span aria-hidden="true">↗</span> Suggestions and removals are pull
-          requests. Nothing changes until an organization member approves and
-          merges.
-        </div>
-        <div class="form-actions">
-          <button class="button button-quiet" type="button" data-close-dialog>
-            Cancel
-          </button>
-          <button class="button button-dark" id="request-submit" type="submit">
-            Continue to GitHub <span aria-hidden="true">↗</span>
-          </button>
-        </div>
+        <section class="proposal-ready" id="proposal-ready" aria-labelledby="proposal-title" hidden>
+          <p class="proposal-kicker">NO ISSUE CREATED · READY FOR A PR</p>
+          <h3 id="proposal-title">Your catalogue edit is ready.</h3>
+          <ol class="proposal-steps">
+            <li>Copy the updated catalogue and paste it over the file in GitHub's editor.</li>
+            <li>Choose <strong>Propose changes</strong>, then create the pull request.</li>
+            <li>Paste the review note into the PR description so members know why you suggested it.</li>
+          </ol>
+          <p class="proposal-status" id="proposal-status" role="status" aria-live="polite">
+            GitHub's editor is open in a new tab. Your suggestion goes straight to a pull request.
+          </p>
+          <div class="proposal-actions">
+            <button class="button button-dark" id="copy-catalogue" type="button">Copy catalogue JSON</button>
+            <button class="button button-quiet" id="copy-review-note" type="button">Copy PR review note</button>
+            <a
+              class="button button-link"
+              id="github-editor-link"
+              href="https://github.com/The-Archive-Of-Totally-Useful-Git-Repos/The-Archive-Of-Totally-Useful-Git-Repos/edit/main/data/repositories.json"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Open GitHub editor <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <details class="proposal-manual-copy" id="proposal-manual-copy">
+            <summary>View or manually copy the prepared text</summary>
+            <label for="proposal-json">Complete catalogue JSON</label>
+            <textarea id="proposal-json" rows="12" readonly spellcheck="false"></textarea>
+            <label for="proposal-review">PR review note</label>
+            <textarea id="proposal-review" rows="4" readonly spellcheck="false"></textarea>
+          </details>
+          <button class="text-button proposal-reset" type="button" id="new-request">Prepare another change</button>
+        </section>
       </form>
     </dialog>
 

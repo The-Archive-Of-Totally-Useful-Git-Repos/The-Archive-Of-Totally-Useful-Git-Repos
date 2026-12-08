@@ -26,26 +26,27 @@ npm test
 
 ## How contributions work
 
-- **Add:** choose a category and enter a GitHub repository URL with **Add a GitHub repo!**. The site opens a pre-filled issue. Once the issue is submitted, GitHub Actions validates the category and URL, checks that the candidate is publicly visible using an **unauthenticated metadata-only request**, and opens a PR that adds a complete structured record to `data/repositories.json`.
-- **Remove:** choose **Suggest removal** on a card and give a reason. Submitting the pre-filled issue opens a PR that removes that complete record. Nothing is deleted from the linked GitHub repository.
-- Both issue templates are also available directly in GitHub. Edits to a request issue are revalidated and update its request PR.
-- The PR changes the same JSON catalogue the website renders, so a merged request becomes a full repository card with its category, description, URL, and date — not just a line of text. Counts are derived from that catalogue and refresh on page load and every five minutes while the page is open.
+- **Add:** choose a category, enter a GitHub repository URL, and explain why it belongs. The site prepares the complete updated catalogue, copies its JSON, and opens GitHub's editor for `data/repositories.json`. Paste the copied catalogue into the editor, choose **Propose changes**, then create the pull request. **No issue is created.**
+- **Remove:** choose **Suggest removal** on a card and explain why. The same direct editor flow prepares a catalogue edit that removes only that archive record; it never deletes the linked GitHub repository.
+- A GitHub account is required to propose the file change. GitHub creates the contributor's fork/branch and reviewable pull request; the catalogue changes only when that PR is merged. The site also prepares a review note to paste into the PR description.
+- The **Validate archive catalogue** PR check validates the catalogue structure and checks newly added repositories through an **unauthenticated, metadata-only** GitHub API request. Changes are reviewed and approved on the pull request itself.
+- A merged catalogue edit becomes a complete repository card. Counts are derived from the catalogue and refresh on page load, every five minutes, and when a hidden tab becomes visible.
 
 ### Required GitHub settings
 
 Repository code cannot turn on branch protection or grant GitHub permissions by itself. Configure these once for the repository's default branch (currently `main`):
 
-1. **Enable Issues.** The website hands contributors to a pre-filled GitHub issue; a GitHub account is required to submit it, after which the bot opens the PR.
-2. Under **Settings → Actions → General**, allow the repository's GitHub Actions to use a read/write `GITHUB_TOKEN`, and enable **Allow GitHub Actions to create and approve pull requests**. The request workflow uses this token only to edit this archive repository and open the generated PR.
-3. After these workflows have landed on the default branch, add a branch protection rule or ruleset for it (the required check is not available until the approval workflow has run once):
+1. Under **Settings → Actions → General**, allow the daily health workflow's `GITHUB_TOKEN` to write repository contents so it can publish the `health-status` branch. The pull-request validation workflow is read-only; no workflow creates PRs on a contributor's behalf.
+2. Add a branch protection rule or ruleset for `main`:
    - require pull requests before merging;
    - require at least one approving review and dismiss stale approvals (or require approval of the latest reviewable push);
    - require the **Organization member approval** status check from the `Archive approval guard` workflow;
+   - require the **Validate archive catalogue** status check;
    - do not allow bypasses that would skip these requirements.
-4. The approval check passes only when the latest commit has an approving review whose GitHub `author_association` is `OWNER` or `MEMBER`. A non-member approval cannot satisfy the check. Give the intended organization-member reviewers sufficient repository access to review; make sure only organization members/teams have merge-capable access (remove outside collaborators with write/maintain/admin access, or restrict branch updates and bypass permissions to the organization's maintainer team).
-5. Under **Settings → Pages**, set the build and deployment source to **GitHub Actions**. Merging a change to `main` publishes the static site.
+3. The approval check passes only when the latest commit has an approving review whose GitHub `author_association` is `OWNER` or `MEMBER`. A non-member approval cannot satisfy the check. Give the intended organization-member reviewers sufficient repository access to review; make sure only organization members/teams have merge-capable access (remove outside collaborators with write/maintain/admin access, or restrict branch updates and bypass permissions to the organization's maintainer team).
+4. Under **Settings → Pages**, set the build and deployment source to **GitHub Actions**. Merging a change to `main` publishes the static site.
 
-The repository is public so anyone with a GitHub account can suggest a change. The required status check plus branch protection is what gates merging; please do not skip the GitHub settings above. If organization-wide rules protect every branch, allow the health workflow to update its `health-status` data branch as well.
+The repository is public so anyone with a GitHub account can propose a change directly as a pull request. The required status checks plus branch protection are what gate merging; please do not skip the GitHub settings above. If organization-wide rules protect every branch, allow the health workflow to update its `health-status` data branch as well.
 
 ## Daily repository health check
 
@@ -61,7 +62,7 @@ This is one batch of lightweight metadata requests, not one Actions workflow per
 ## Data and implementation
 
 - `data/categories.json` defines the five shelves.
-- `data/repositories.json` is the reviewed catalogue rendered by the site and edited by request PRs.
+- `data/repositories.json` is the reviewed catalogue rendered by the site and edited by direct contributor pull requests.
 - `data/health.json` is the small bundled fallback snapshot for local previews and the first scheduled run.
-- `scripts/` contains the issue-to-PR processor and the daily metadata checker. Both use Node's built-in APIs; `npm test` runs the unit tests without network access.
+- `scripts/` contains pull-request catalogue validation, anonymous public-repository checks, and the daily metadata checker. They use Node's built-in APIs; `npm test` runs unit tests without network access.
 - The frontend is dependency-free HTML, CSS, and JavaScript so it can be served directly by GitHub Pages.
