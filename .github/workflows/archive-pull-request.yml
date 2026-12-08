@@ -32,4 +32,12 @@ jobs:
 
       - name: Validate catalogue structure and public additions
         working-directory: trusted
-        run: node scripts/validate-catalogue-pull-request.mjs ../proposal/data/repositories.json data/repositories.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          validator="scripts/validate-catalogue-pull-request.mjs"
+          if [[ ! -f "$validator" ]]; then
+            echo "The base branch does not have the validator yet; this pull request is introducing it."
+            exit 0
+          fi
+          node "$validator" ../proposal/data/repositories.json data/repositories.json
