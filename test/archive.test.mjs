@@ -5,11 +5,11 @@ import {
   UserRequestError,
   addRepository,
   createRepositoryEntry,
-  detectArchiveRequest,
   findRepository,
   parseGitHubRepositoryUrl,
   removeRepository,
 } from "../scripts/lib/archive-model.mjs";
+import { findAddedRepositories, validateCatalogue } from "../scripts/lib/catalogue-validation.mjs";
 import { verifyPublicRepository } from "../scripts/lib/public-repository.mjs";
 import { buildHealthSnapshot } from "../scripts/lib/health-check.mjs";
 import { readFile } from "node:fs/promises";
@@ -45,34 +45,6 @@ test("rejects non-repository links and non-GitHub hosts", () => {
   }
 });
 
-test("understands a website-generated add request", () => {
-  const request = detectArchiveRequest(
-    "Add repository: owner/repo",
-    "### Category\n\nSeriously Educational\n\n### GitHub repository URL\n\nhttps://github.com/owner/repo\n\n### Why it belongs\n\nA thoughtful learning project.\n",
-  );
-  assert.equal(request.action, "add");
-  assert.equal(request.categoryInput, "Seriously Educational");
-  assert.equal(request.urlInput, "https://github.com/owner/repo");
-  assert.equal(request.reason, "A thoughtful learning project.");
-});
-
-test("understands removal issue-form responses", () => {
-  const request = detectArchiveRequest(
-    "Remove repository: owner/repo",
-    "### GitHub repository URL\n\nhttps://github.com/owner/repo\n\n### Why should it be removed?\n\nIt no longer fits the collection.\n",
-  );
-  assert.equal(request.action, "remove");
-  assert.equal(request.urlInput, "https://github.com/owner/repo");
-  assert.equal(request.reason, "It no longer fits the collection.");
-
-  const websiteRequest = detectArchiveRequest(
-    "Remove repository: owner/repo",
-    "### GitHub repository URL\n\nhttps://github.com/owner/repo\n",
-  );
-  assert.equal(websiteRequest.action, "remove");
-  assert.equal(websiteRequest.urlInput, "https://github.com/owner/repo");
-});
-
 test("adds a complete, category-sorted archive entry and rejects duplicates", () => {
   const entry = createRepositoryEntry({
     urlInput: "https://github.com/NewOwner/GreatRepo",
@@ -95,6 +67,43 @@ test("removes an entry by repository slug without changing the rest", () => {
   assert.equal(updated.length, catalog.length - 1);
   assert.equal(findRepository(updated, "chromium/chromium"), null);
   assert.throws(() => removeRepository(updated, "not/in-the-archive"), UserRequestError);
+});
+
+test("validates a proposed catalogue and identifies only its new entries", () => {
+  const entry = createRepositoryEntry({
+    urlInput: "https://github.com/newowner/new-public-project",
+    categoryInput: "Seriously Educational",
+    reason: "A clear hands-on guide to systems programming.",
+    addedAt: "2026-12-08",
+  });
+  const proposed = addRepository(catalog, entry);
+  assert.equal(validateCatalogue(proposed, CATEGORIES), true);
+  assert.deepEqual(findAddedRepositories(proposed, catalog), [entry]);
+  assert.deepEqual(findAddedRepositories(catalog, proposed), []);
+});
+
+test("rejects duplicate, malformed, and unknown-category catalogue entries", () => {
+  assert.throws(() => validateCatalogue([...catalog, catalog[0]], CATEGORIES), /duplicate repository/i);
+  const wrongSlug = catalog.map((entry, index) => index === 0 ? { ...entry, slug: "someone/else" } : entry);
+  assert.throws(() => validateCatalogue(wrongSlug, CATEGORIES), /slug that does not match/);
+  const wrongCategory = catalog.map((entry, index) => index === 0 ? { ...entry, category: "other" } : entry);
+  assert.throws(() => validateCatalogue(wrongCategory, CATEGORIES), /unknown category/);
+  const badDate = catalog.map((entry, index) => index === 0 ? { ...entry, addedAt: "2026-02-30" } : entry);
+  assert.throws(() => validateCatalogue(badDate, CATEGORIES), /invalid addedAt date/);
+});
+
+test("the suggestion form routes directly to GitHub's catalogue editor, never to a new issue", async () => {
+  const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const workflow = await readFile(new URL("../.github/workflows/archive-pull-request.yml", import.meta.url), "utf8");
+  assert.match(app, /\/edit\/main\/data\/repositories\.json/);
+  assert.match(app, /window\.open\(GITHUB_EDITOR_URL/);
+  assert.doesNotMatch(app, /\/issues\/new|createIssueLink/);
+  assert.match(html, /no issue is created/i);
+  assert.match(html, /Propose changes/);
+  assert.match(workflow, /contents:\s*read/);
+  assert.doesNotMatch(workflow, /^\s+issues:/m);
+  assert.doesNotMatch(workflow, /pull-requests:\s*write|GITHUB_TOKEN/);
 });
 
 test("addition validation checks public metadata without sending credentials", async () => {

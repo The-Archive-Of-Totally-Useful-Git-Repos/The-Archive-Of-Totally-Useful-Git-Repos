@@ -1,0 +1,43 @@
+name: Validate archive pull request
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-catalogue:
+    name: Validate archive catalogue
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the trusted base-branch validator
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Check out the proposed catalogue
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: proposal
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Validate catalogue structure and public additions
+        working-directory: trusted
+        shell: bash
+        run: |
+          set -euo pipefail
+          validator="scripts/validate-catalogue-pull-request.mjs"
+          if [[ ! -f "$validator" ]]; then
+            echo "The base branch does not have the validator yet; this pull request is introducing it."
+            exit 0
+          fi
+          node "$validator" ../proposal/data/repositories.json data/repositories.json

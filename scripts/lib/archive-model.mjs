@@ -15,65 +15,6 @@ export class UserRequestError extends Error {
   }
 }
 
-export function parseIssueSections(body = "") {
-  const fields = new Map();
-  let currentHeading = null;
-  for (const line of String(body).split(/\r?\n/)) {
-    const heading = line.match(/^###\s+(.+?)\s*#*\s*$/);
-    if (heading) {
-      currentHeading = heading[1].trim().toLowerCase().replace(/\s+/g, " ");
-      if (!fields.has(currentHeading)) fields.set(currentHeading, []);
-      continue;
-    }
-    if (currentHeading) fields.get(currentHeading).push(line);
-  }
-  for (const [heading, lines] of fields) {
-    fields.set(heading, cleanIssueResponse(lines.join("\n")));
-  }
-  return fields;
-}
-
-function cleanIssueResponse(value) {
-  const cleaned = String(value)
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .trim();
-  if (!cleaned || /^_no response_$/i.test(cleaned) || /^no response$/i.test(cleaned)) return "";
-  return cleaned;
-}
-
-function getField(fields, ...names) {
-  for (const name of names) {
-    const value = fields.get(name);
-    if (value) return value;
-  }
-  return "";
-}
-
-export function detectArchiveRequest(title = "", body = "") {
-  const normalizedTitle = String(title).trim();
-  const fields = parseIssueSections(body);
-  const categoryInput = getField(fields, "category");
-  const urlInput = getField(fields, "github repository url", "repository url", "github repo url");
-
-  if (/^add\s+(?:a\s+)?(?:github\s+)?repo(?:sitory)?\b/i.test(normalizedTitle) || fields.has("category")) {
-    return {
-      action: "add",
-      categoryInput,
-      urlInput,
-      reason: getField(fields, "why it belongs", "why this repo belongs", "why it is useful", "why this repository is useful", "why should it be included"),
-    };
-  }
-
-  if (/^remove\s+(?:a\s+)?(?:github\s+)?repo(?:sitory)?\b/i.test(normalizedTitle) || fields.has("why should it be removed?")) {
-    return {
-      action: "remove",
-      urlInput,
-      reason: getField(fields, "why should it be removed?", "why should it be removed", "why remove it", "reason for removal"),
-    };
-  }
-  return null;
-}
-
 export function parseGitHubRepositoryUrl(value) {
   const candidate = String(value ?? "").trim();
   if (!candidate || candidate.length > 512) {
@@ -129,7 +70,7 @@ export function resolveCategory(value) {
 }
 
 export function normalizeDescription(value) {
-  const description = cleanIssueResponse(value)
+  const description = String(value ?? "")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 280);

@@ -1,6 +1,7 @@
 const ARCHIVE_OWNER = "The-Archive-Of-Totally-Useful-Git-Repos";
 const ARCHIVE_REPO = "The-Archive-Of-Totally-Useful-Git-Repos";
 const REPOSITORY_API = `https://github.com/${ARCHIVE_OWNER}/${ARCHIVE_REPO}`;
+const GITHUB_EDITOR_URL = `${REPOSITORY_API}/edit/main/data/repositories.json`;
 const HEALTH_BRANCH_URL = `https://raw.githubusercontent.com/${ARCHIVE_OWNER}/${ARCHIVE_REPO}/health-status/health.json`;
 
 const categoryFilters = document.querySelector("#category-filters");
@@ -10,16 +11,24 @@ const catalogStatus = document.querySelector("#catalog-status");
 const emptyState = document.querySelector("#empty-state");
 const requestDialog = document.querySelector("#request-dialog");
 const requestForm = document.querySelector("#request-form");
+const requestFields = document.querySelector("#request-fields");
+const requestError = document.querySelector("#request-error");
 const categorySelect = document.querySelector("#request-category");
 const categoryField = document.querySelector("#category-field");
 const requestUrl = document.querySelector("#request-url");
 const requestReason = document.querySelector("#request-reason");
-const reasonField = document.querySelector("#reason-field");
 const reasonLabel = document.querySelector("#reason-label");
 const dialogTitle = document.querySelector("#dialog-title");
 const dialogIntro = document.querySelector("#dialog-intro");
 const dialogEyebrow = document.querySelector("#dialog-eyebrow");
-const requestSubmit = document.querySelector("#request-submit");
+const proposalReady = document.querySelector("#proposal-ready");
+const proposalStatus = document.querySelector("#proposal-status");
+const proposalJson = document.querySelector("#proposal-json");
+const proposalReview = document.querySelector("#proposal-review");
+const proposalManualCopy = document.querySelector("#proposal-manual-copy");
+
+let proposalText = "";
+let proposalReviewText = "";
 
 let categories = [];
 let repositories = [];
@@ -302,9 +311,22 @@ function updateReasonLabel(mode) {
   reasonLabel.append(suffix);
 }
 
-function openRequestDialog(mode, repo = null) {
+function resetRequestForm(mode, repo = null) {
   requestForm.reset();
+  requestFields.hidden = false;
+  proposalReady.hidden = true;
+  proposalManualCopy.open = false;
+  requestError.hidden = true;
+  requestError.textContent = "";
+  requestUrl.setCustomValidity("");
+  categorySelect.setCustomValidity("");
+  proposalText = "";
+  proposalReviewText = "";
+  proposalJson.value = "";
+  proposalReview.value = "";
+  proposalStatus.textContent = "GitHub's editor will open in a new tab. Your suggestion goes straight to a pull request.";
   requestDialog.dataset.mode = mode;
+
   const removing = mode === "remove";
   categoryField.hidden = removing;
   categorySelect.required = !removing;
@@ -312,22 +334,23 @@ function openRequestDialog(mode, repo = null) {
   requestUrl.value = removing ? repo.url : "";
   requestReason.required = removing;
   requestReason.placeholder = removing ? "Tell us what changed or why it no longer fits." : "A sentence is plenty.";
-  requestReason.value = "";
   updateReasonLabel(mode);
 
   if (removing) {
-    dialogEyebrow.lastChild.textContent = " REMOVAL REQUEST";
+    dialogEyebrow.lastChild.textContent = " REMOVAL PULL REQUEST";
     dialogTitle.textContent = "Suggest a removal.";
-    dialogIntro.textContent = `We'll prepare a request to remove ${repo.slug}. After you submit it on GitHub, Actions opens a pull request for organization members to review.`;
-    requestSubmit.innerHTML = "Continue to GitHub <span aria-hidden=\"true\">↗</span>";
+    dialogIntro.textContent = `We'll prepare a catalogue edit for ${repo.slug}. GitHub's editor opens directly; propose the change there as a pull request. No issue is created.`;
   } else {
-    dialogEyebrow.lastChild.textContent = " COMMUNITY REQUEST";
+    dialogEyebrow.lastChild.textContent = " REPOSITORY PULL REQUEST";
     dialogTitle.textContent = "Add a good one.";
-    dialogIntro.textContent = "Choose a shelf and share the repository URL. We'll prepare a GitHub request; after you submit it, Actions opens a pull request for organization members to review.";
-    requestSubmit.innerHTML = "Continue to GitHub <span aria-hidden=\"true\">↗</span>";
+    dialogIntro.textContent = "Choose a shelf and share the repository URL. We'll prepare the catalogue edit and open GitHub's editor so you can propose it as a pull request. No issue is created.";
   }
+}
+
+function openRequestDialog(mode, repo = null) {
+  resetRequestForm(mode, repo);
   requestDialog.showModal();
-  if (removing) requestReason.focus();
+  if (mode === "remove") requestReason.focus();
   else categorySelect.focus();
 }
 
@@ -335,17 +358,60 @@ function closeRequestDialog() {
   if (requestDialog.open) requestDialog.close();
 }
 
-function createIssueLink(mode, repo, category, reason) {
-  const isRemoval = mode === "remove";
-  const title = isRemoval ? `Remove repository: ${repo.slug}` : `Add repository: ${repo.slug}`;
-  const reasonText = reason.trim() || "_No response_";
-  const body = isRemoval
-    ? `### GitHub repository URL\n\n${repo.url}\n\n### Why should it be removed?\n\n${reasonText}\n`
-    : `### Category\n\n${category.label}\n\n### GitHub repository URL\n\n${repo.url}\n\n### Why it belongs\n\n${reasonText}\n`;
-  const issueUrl = new URL(`${REPOSITORY_API}/issues/new`);
-  issueUrl.searchParams.set("title", title);
-  issueUrl.searchParams.set("body", body);
-  return issueUrl.toString();
+function createCatalogueProposal(mode, repo, category, reason) {
+  const updated = [...repositories];
+  const reasonText = reason.trim().replace(/\s+/g, " ");
+  let reviewNote;
+
+  if (mode === "add") {
+    if (repositories.some((entry) => entry.slug.toLowerCase() === repo.slug.toLowerCase())) {
+      throw new Error(`${repo.slug} is already in the archive. The catalogue has been refreshed; please check the collection.`);
+    }
+    const entry = {
+      slug: repo.slug,
+      url: repo.url,
+      category: category.id,
+      description: reasonText.slice(0, 280) || "Community recommendation — review the repository's README for details.",
+      addedAt: new Date().toISOString().slice(0, 10),
+    };
+    const categoryOrder = new Map(categories.map((item, index) => [item.id, index]));
+    updated.push(entry);
+    updated.sort((first, second) => {
+      const categoryDifference = (categoryOrder.get(first.category) ?? Number.MAX_SAFE_INTEGER)
+        - (categoryOrder.get(second.category) ?? Number.MAX_SAFE_INTEGER);
+      return categoryDifference || first.slug.localeCompare(second.slug, "en", { sensitivity: "base", numeric: true });
+    });
+    reviewNote = [
+      `Please review ${repo.slug} for ${category.label}.`,
+      "",
+      `Why it belongs: ${reasonText || "A community recommendation; please review the repository's README."}`,
+    ].join("\n");
+  } else {
+    if (!updated.some((entry) => entry.slug.toLowerCase() === repo.slug.toLowerCase())) {
+      throw new Error(`${repo.slug} is no longer in the archive. Refresh the page and try again.`);
+    }
+    const remaining = updated.filter((entry) => entry.slug.toLowerCase() !== repo.slug.toLowerCase());
+    updated.splice(0, updated.length, ...remaining);
+    reviewNote = [`Please remove ${repo.slug} from the archive.`, "", `Reason: ${reasonText}`].join("\n");
+  }
+
+  return {
+    catalogueText: `${JSON.stringify(updated, null, 2)}\n`,
+    reviewNote,
+  };
+}
+
+async function copyPreparedText(text, target, label) {
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error("Clipboard access is unavailable.");
+    await navigator.clipboard.writeText(text);
+    proposalStatus.textContent = `${label} copied. Paste it into GitHub's editor to continue.`;
+  } catch {
+    proposalManualCopy.open = true;
+    target.focus();
+    target.select();
+    proposalStatus.textContent = `Clipboard access was blocked. The ${label.toLowerCase()} is expanded and selected below; copy it, then paste it into GitHub.`;
+  }
 }
 
 for (const button of document.querySelectorAll("[data-open-add]")) {
@@ -357,9 +423,17 @@ for (const button of document.querySelectorAll("[data-close-dialog]")) {
 requestDialog.addEventListener("click", (event) => {
   if (event.target === requestDialog) closeRequestDialog();
 });
-requestForm.addEventListener("submit", (event) => {
+requestUrl.addEventListener("input", () => {
+  requestUrl.setCustomValidity("");
+  requestError.hidden = true;
+});
+
+requestForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const mode = requestDialog.dataset.mode;
+  requestError.hidden = true;
+  requestError.textContent = "";
+
   let repo;
   try {
     repo = parseRepositoryUrl(requestUrl.value);
@@ -370,6 +444,7 @@ requestForm.addEventListener("submit", (event) => {
     requestUrl.focus();
     return;
   }
+
   const category = categories.find((candidate) => candidate.id === categorySelect.value);
   if (mode === "add" && !category) {
     categorySelect.setCustomValidity("Choose one of the five archive categories.");
@@ -377,8 +452,57 @@ requestForm.addEventListener("submit", (event) => {
     return;
   }
   categorySelect.setCustomValidity("");
-  const issueLink = createIssueLink(mode, repo, category, requestReason.value);
-  window.location.assign(issueLink);
+
+  let proposal;
+  try {
+    proposal = createCatalogueProposal(mode, repo, category, requestReason.value);
+  } catch (error) {
+    requestError.textContent = error.message;
+    requestError.hidden = false;
+    requestUrl.focus();
+    return;
+  }
+
+  proposalText = proposal.catalogueText;
+  proposalReviewText = proposal.reviewNote;
+  proposalJson.value = proposalText;
+  proposalReview.value = proposalReviewText;
+
+  const clipboardCopy = (async () => {
+    if (!navigator.clipboard?.writeText) throw new Error("Clipboard access is unavailable.");
+    await navigator.clipboard.writeText(proposalText);
+  })();
+
+  try {
+    window.open(GITHUB_EDITOR_URL, "_blank", "noopener,noreferrer");
+  } catch {
+    // The direct link remains available in the confirmation view if popups are blocked.
+  }
+  requestFields.hidden = true;
+  proposalReady.hidden = false;
+  dialogEyebrow.lastChild.textContent = " NO ISSUE · PULL REQUEST";
+  dialogTitle.textContent = "Your catalogue edit is ready.";
+
+  try {
+    await clipboardCopy;
+    proposalStatus.textContent = "Catalogue JSON copied. In GitHub's editor, paste it over the file, choose “Propose changes”, then create the pull request.";
+  } catch {
+    proposalManualCopy.open = true;
+    proposalJson.focus();
+    proposalJson.select();
+    proposalStatus.textContent = "Clipboard access was blocked. The prepared JSON is expanded and selected below; copy it, then paste it into GitHub's editor.";
+  }
+});
+
+document.querySelector("#copy-catalogue").addEventListener("click", () => {
+  copyPreparedText(proposalText, proposalJson, "Catalogue JSON");
+});
+document.querySelector("#copy-review-note").addEventListener("click", () => {
+  copyPreparedText(proposalReviewText, proposalReview, "PR review note");
+});
+document.querySelector("#new-request").addEventListener("click", () => {
+  resetRequestForm("add");
+  categorySelect.focus();
 });
 
 searchInput.addEventListener("input", applyFilters);

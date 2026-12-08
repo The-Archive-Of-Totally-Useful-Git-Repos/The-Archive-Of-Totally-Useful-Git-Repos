@@ -527,6 +527,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .main-nav a:f
   .main-nav { display: none; }
   .header-add { min-height: 39px; gap: 7px; padding-inline: 10px; font-size: .65rem; }
   .button-plus { width: 17px; height: 17px; }
+  .proposal-actions { grid-template-columns: 1fr; }
+  .proposal-actions .button-link { grid-column: 1; }
   .hero { padding-top: 55px; }
   .hero::before { background-size: 52px 52px; }
   .hero::after { top: 27%; right: -35%; width: 110vw; }
@@ -717,6 +719,24 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .main-nav a:f
 .dialog-note > span { color: var(--lime); }
 .request-dialog .button-dark { background: var(--lime); color: var(--night); }
 .request-dialog .button-dark:hover { background: #c6f24f; }
+.form-error { margin: 12px 0 0; color: #ff9b7a; font-size: .72rem; line-height: 1.5; }
+.proposal-ready { margin-top: 17px; }
+.proposal-ready[hidden] { display: none; }
+.proposal-kicker { margin: 0 0 11px; color: var(--lime); font-family: var(--mono); font-size: .56rem; font-weight: 800; letter-spacing: .09em; }
+.proposal-ready h3 { margin: 0; color: #f1f3eb; font-size: clamp(1.55rem, 4vw, 2.1rem); letter-spacing: -.055em; line-height: 1.05; }
+.proposal-steps { display: grid; gap: 11px; margin: 20px 0; padding-left: 21px; color: #b8c4b8; font-size: .74rem; line-height: 1.55; }
+.proposal-steps li::marker { color: var(--lime); font-family: var(--mono); font-weight: 800; }
+.proposal-steps strong { color: #eef2e9; }
+.proposal-status { margin: 0; padding: 12px 13px; border-left: 3px solid var(--lime); background: #202c22; color: #c0ceb8; font-size: .68rem; line-height: 1.55; }
+.proposal-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 15px; }
+.proposal-actions .button { min-height: 43px; padding-inline: 12px; border-radius: 8px; font-size: .68rem; }
+.proposal-actions .button-link { grid-column: 1 / -1; border-color: #48594b; background: #202c22; color: #e3ecdf; }
+.proposal-actions .button-link:hover { border-color: var(--lime); background: #263528; color: var(--lime); }
+.proposal-manual-copy { margin-top: 18px; border-top: 1px solid #354238; color: #c0cbc0; font-size: .68rem; }
+.proposal-manual-copy summary { padding: 13px 0 10px; cursor: pointer; font-weight: 700; }
+.proposal-manual-copy label { display: block; margin: 10px 0 6px; color: #acb8ad; font-size: .62rem; font-weight: 700; }
+.proposal-manual-copy textarea { width: 100%; min-height: 110px; padding: 10px; border: 1px solid #3b483e; border-radius: 7px; background: #101712; color: #e0e8df; font-family: var(--mono); font-size: .61rem; line-height: 1.45; resize: vertical; }
+.proposal-reset { display: inline-block; margin-top: 17px; border: 0; background: transparent; font-size: .67rem; }
 .button-quiet { border-color: #3b483d; color: #c4cec3; }
 .button-quiet:hover { background: #202a23; }
 .noscript-note { border-color: #824f3f; background: #2b1d18; color: #f6b7a0; }
