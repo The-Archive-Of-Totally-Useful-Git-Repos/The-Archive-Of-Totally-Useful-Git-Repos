@@ -1,9 +1,23 @@
 [
   {
+    "slug": "BurntSushi/ripgrep",
+    "url": "https://github.com/BurntSushi/ripgrep",
+    "category": "seriously-useful",
+    "description": "A very fast search tool that respects your project's ignore rules.",
+    "addedAt": "2026-12-08"
+  },
+  {
     "slug": "chromium/chromium",
     "url": "https://github.com/chromium/chromium",
     "category": "seriously-useful",
     "description": "The official GitHub mirror of Chromium's open-source browser engine.",
+    "addedAt": "2026-12-08"
+  },
+  {
+    "slug": "Genymobile/scrcpy",
+    "url": "https://github.com/Genymobile/scrcpy",
+    "category": "seriously-useful",
+    "description": "Community recommendation — review the repository's README for details.",
     "addedAt": "2026-12-08"
   },
   {
@@ -14,24 +28,10 @@
     "addedAt": "2026-12-08"
   },
   {
-    "slug": "BurntSushi/ripgrep",
-    "url": "https://github.com/BurntSushi/ripgrep",
-    "category": "seriously-useful",
-    "description": "A very fast search tool that respects your project's ignore rules.",
-    "addedAt": "2026-12-08"
-  },
-  {
     "slug": "3kh0/eaglercraft-1.8",
     "url": "https://github.com/3kh0/eaglercraft-1.8",
     "category": "seriously-entertaining",
     "description": "EaglercraftX 1.8 source and patches for a browser-playable, Minecraft-inspired project.",
-    "addedAt": "2026-12-08"
-  },
-  {
-    "slug": "id-Software/DOOM",
-    "url": "https://github.com/id-Software/DOOM",
-    "category": "seriously-entertaining",
-    "description": "The source for the landmark 1993 shooter: a classic to play, study, and mod.",
     "addedAt": "2026-12-08"
   },
   {
@@ -42,10 +42,10 @@
     "addedAt": "2026-12-08"
   },
   {
-    "slug": "torvalds/linux",
-    "url": "https://github.com/torvalds/linux",
-    "category": "seriously-huge",
-    "description": "The Linux kernel source tree: one of the world's most consequential codebases.",
+    "slug": "id-Software/DOOM",
+    "url": "https://github.com/id-Software/DOOM",
+    "category": "seriously-entertaining",
+    "description": "The source for the landmark 1993 shooter: a classic to play, study, and mod.",
     "addedAt": "2026-12-08"
   },
   {
@@ -63,17 +63,10 @@
     "addedAt": "2026-12-08"
   },
   {
-    "slug": "scratchfoundation/scratch-www",
-    "url": "https://github.com/scratchfoundation/scratch-www",
-    "category": "seriously-educational",
-    "description": "The standalone web client behind Scratch's creative coding playground.",
-    "addedAt": "2026-12-08"
-  },
-  {
-    "slug": "freeCodeCamp/freeCodeCamp",
-    "url": "https://github.com/freeCodeCamp/freeCodeCamp",
-    "category": "seriously-educational",
-    "description": "An open-source curriculum and platform for learning programming and computer science.",
+    "slug": "torvalds/linux",
+    "url": "https://github.com/torvalds/linux",
+    "category": "seriously-huge",
+    "description": "The Linux kernel source tree: one of the world's most consequential codebases.",
     "addedAt": "2026-12-08"
   },
   {
@@ -84,10 +77,24 @@
     "addedAt": "2026-12-08"
   },
   {
-    "slug": "lhartikk/ArnoldC",
-    "url": "https://github.com/lhartikk/ArnoldC",
+    "slug": "freeCodeCamp/freeCodeCamp",
+    "url": "https://github.com/freeCodeCamp/freeCodeCamp",
+    "category": "seriously-educational",
+    "description": "An open-source curriculum and platform for learning programming and computer science.",
+    "addedAt": "2026-12-08"
+  },
+  {
+    "slug": "scratchfoundation/scratch-www",
+    "url": "https://github.com/scratchfoundation/scratch-www",
+    "category": "seriously-educational",
+    "description": "The standalone web client behind Scratch's creative coding playground.",
+    "addedAt": "2026-12-08"
+  },
+  {
+    "slug": "angrykoala/awesome-esolangs",
+    "url": "https://github.com/angrykoala/awesome-esolangs",
     "category": "seriously-weird",
-    "description": "An esoteric language where every keyword is an Arnold Schwarzenegger one-liner.",
+    "description": "A curated field guide to programming languages designed to be delightfully unusual.",
     "addedAt": "2026-12-08"
   },
   {
@@ -98,10 +105,10 @@
     "addedAt": "2026-12-08"
   },
   {
-    "slug": "angrykoala/awesome-esolangs",
-    "url": "https://github.com/angrykoala/awesome-esolangs",
+    "slug": "lhartikk/ArnoldC",
+    "url": "https://github.com/lhartikk/ArnoldC",
     "category": "seriously-weird",
-    "description": "A curated field guide to programming languages designed to be delightfully unusual.",
+    "description": "An esoteric language where every keyword is an Arnold Schwarzenegger one-liner.",
     "addedAt": "2026-12-08"
   }
 ]
