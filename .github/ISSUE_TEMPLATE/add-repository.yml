@@ -1,0 +1,37 @@
+name: Add a GitHub repository
+description: Suggest a public repository for one of the five archive shelves.
+title: "Add repository: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping the archive grow. Only public GitHub repositories are accepted. Submitting this issue asks GitHub Actions to open a pull request; it does not add the repository directly.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Choose the one shelf where this repo belongs best.
+      options:
+        - Seriously Useful
+        - Seriously Entertaining
+        - Seriously Huge
+        - Seriously Educational
+        - Seriously Weird
+    validations:
+      required: true
+  - type: input
+    id: github-repository-url
+    attributes:
+      label: GitHub repository URL
+      description: Use the repository's main page, not a file or issue link.
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: textarea
+    id: why-it-belongs
+    attributes:
+      label: Why it belongs
+      description: Tell reviewers what makes it worth keeping. This becomes the card description.
+      placeholder: One concise sentence is plenty.
+    validations:
+      required: true

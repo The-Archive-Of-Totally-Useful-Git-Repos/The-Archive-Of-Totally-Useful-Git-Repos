@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c110e">
+    <meta
+      name="description"
+      content="A community-built archive of GitHub repositories worth remembering.">
+    <title>The Archive of Totally Useful Git Repos</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="./styles.css?v=3">
+    <script type="module" src="./app.js?v=3"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#archive">Skip to the archive</a>
+
+    <header class="site-header">
+      <a
+        class="brand"
+        href="#top"
+        aria-label="The Archive of Totally Useful Git Repos, home"
+      >
+        <span class="brand-mark" aria-hidden="true"
+          ><span></span><span></span><span></span
+        ></span>
+        <span class="brand-copy">
+          <strong>The Archive</strong>
+          <span>of totally useful Git repos</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#archive">The collection</a>
+        <a href="#how-it-works">How it works</a>
+      </nav>
+      <button class="button header-add" type="button" data-open-add>
+        <span class="button-plus" aria-hidden="true">+</span>
+        Add a GitHub repo!
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="eyebrow-dot"></span> THE COMMUNITY-MADE REPO INDEX
+              <span class="eyebrow-slash">/ 001</span>
+            </p>
+            <h1 id="hero-title">Never lose<br><span>a good repo.</span></h1>
+            <p class="hero-lede">
+              A living index of GitHub projects worth remembering — from
+              genuinely useful to gloriously weird. Find your next rabbit hole.
+              Leave a breadcrumb for someone else.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-lime" href="#archive"
+                >Browse the collection <span aria-hidden="true">↓</span></a
+              >
+              <button class="button button-glass" type="button" data-open-add>
+                Add a GitHub repo! <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <div class="hero-promise">
+              <span class="promise-signal" aria-hidden="true"
+                ><span></span
+              ></span>
+              <span
+                >Open to everyone <b>·</b> approved by organization
+                members</span
+              >
+            </div>
+          </div>
+
+          <aside class="hero-visual" aria-label="Archive index overview">
+            <div class="visual-orbit" aria-hidden="true"></div>
+            <div class="hero-index-card">
+              <div class="hero-index-topline">
+                <span><i class="index-live-dot"></i> FINDING AID / GITHUB</span>
+                <span>VOL. 001</span>
+              </div>
+              <div class="hero-index-summary">
+                <div class="summary-total">
+                  <strong id="hero-repo-count">15</strong>
+                  <span>repositories<br>on the shelf</span>
+                </div>
+                <div class="summary-status">
+                  <span class="summary-status-light"></span>
+                  <span>OPEN FOR<br>CONTRIBUTIONS</span>
+                </div>
+              </div>
+              <ul
+                class="hero-index-list"
+                id="hero-category-list"
+                aria-label="Five archive categories"
+              ></ul>
+              <div class="hero-index-footer">
+                <span>PUBLIC · COMMUNITY-EDITED</span>
+                <span class="index-footer-mark" aria-hidden="true">↗</span>
+              </div>
+            </div>
+            <span class="visual-caption">A BETTER KIND OF BOOKMARK</span>
+          </aside>
+        </div>
+
+        <div class="hero-footline" role="group" aria-label="Archive facts">
+          <span
+            ><strong id="hero-category-count">05</strong> shelves to
+            explore</span
+          >
+          <span class="footline-separator" aria-hidden="true"></span>
+          <span><strong>01</strong> daily public check</span>
+          <span class="footline-separator" aria-hidden="true"></span>
+          <span><strong>∞</strong> good things to find</span>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>GOOD CODE DESERVES A PLACE TO COME BACK TO</span><i>✳</i>
+          <span>GOOD CODE DESERVES A PLACE TO COME BACK TO</span><i>✳</i>
+          <span>GOOD CODE DESERVES A PLACE TO COME BACK TO</span><i>✳</i>
+          <span>GOOD CODE DESERVES A PLACE TO COME BACK TO</span><i>✳</i>
+        </div>
+      </div>
+
+      <section
+        class="archive-section"
+        id="archive"
+        aria-labelledby="archive-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-number">01</span> THE COLLECTION
+            </p>
+            <h2 id="archive-title">
+              Worth a closer look<span class="heading-period">.</span>
+            </h2>
+            <p class="section-lede">
+              <span id="archive-intro-count">15</span> hand-picked starting points.
+              Your next favorite is one pull request away.
+            </p>
+          </div>
+          <div class="collection-count" aria-live="polite">
+            <span class="count-number" id="collection-count">15</span>
+            <span class="count-label">repos<br>in view</span>
+          </div>
+        </div>
+
+        <div class="archive-tools">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8"></circle>
+              <path d="m16 16 5 5"></path>
+            </svg>
+            <input
+              id="archive-search"
+              type="search"
+              placeholder="Search repo, owner, or idea…"
+              autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <div
+            class="category-filters"
+            id="category-filters"
+            role="group"
+            aria-label="Filter by category"
+          >
+            <button
+              class="filter-chip is-active"
+              type="button"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              All <span>15</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="catalog-status" id="catalog-status" aria-live="polite">
+          <span class="status-pulse" aria-hidden="true"></span>
+          <span>Loading the collection…</span>
+        </div>
+        <div class="category-sections" id="category-sections"></div>
+        <p class="empty-state" id="empty-state" hidden>
+          Nothing in this corner yet. Try a different search, or be the first to
+          add something good.
+        </p>
+        <div class="archive-endnote">
+          <span class="endnote-mark" aria-hidden="true">✳</span>
+          <span
+            >Found something worth keeping?
+            <button class="text-button" type="button" data-open-add>
+              Add it to the shelf <span aria-hidden="true">↗</span>
+            </button></span
+          >
+        </div>
+      </section>
+
+      <section
+        class="how-section"
+        id="how-it-works"
+        aria-labelledby="how-title"
+      >
+        <div class="how-intro">
+          <p class="eyebrow">
+            <span class="eyebrow-number">02</span> BUILT TO BE OPEN
+          </p>
+          <h2 id="how-title">
+            Anyone can suggest.<br><span>Members decide.</span>
+          </h2>
+          <p>
+            Keep the front door open without letting the shelves get messy.
+            Every change is visible, reviewable, and reversible.
+          </p>
+        </div>
+        <div class="steps-list">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <div>
+              <h3>Leave a breadcrumb</h3>
+              <p>
+                Choose a shelf, paste a public GitHub URL, and tell us why it
+                belongs. You need a GitHub account to submit the request.
+              </p>
+            </div>
+            <span class="step-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <div>
+              <h3>Actions opens a real PR</h3>
+              <p>
+                Additions and removal requests update the structured catalogue.
+                Nothing changes on the site until a PR is merged.
+              </p>
+            </div>
+            <span class="step-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <div>
+              <h3>Org members keep it good</h3>
+              <p>
+                A required approval check gates every change. A lightweight
+                daily check greys out repositories no longer public.
+              </p>
+            </div>
+            <span class="step-arrow" aria-hidden="true">↗</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="health-section" aria-labelledby="health-title">
+        <div class="health-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <path d="M4 17h6l3.2-8 5.4 15 3.3-7H28"></path>
+            <circle cx="16" cy="16" r="13"></circle>
+          </svg>
+        </div>
+        <div class="health-copy">
+          <p class="eyebrow">
+            THE DAILY PULSE <span class="health-date" id="health-date"></span>
+          </p>
+          <h2 id="health-title">Still there? We'll check.</h2>
+          <p>
+            Once a day, a lightweight GitHub API check looks at public
+            repository metadata only. It never clones a repo, uses no
+            credentials on archived repos, and never runs their workflows. A 403
+            or 429 is skipped until tomorrow; a repo GitHub no longer shows as
+            public is gently greyed out.
+          </p>
+        </div>
+        <div class="health-tag">
+          <span class="health-tag-dot"></span> PUBLIC METADATA ONLY
+        </div>
+      </section>
+
+      <section class="final-cta" aria-labelledby="final-cta-title">
+        <div class="cta-decoration" aria-hidden="true">↗</div>
+        <div>
+          <p class="eyebrow">THE NEXT GOOD FIND IS YOURS</p>
+          <h2 id="final-cta-title">
+            Don't let the good ones disappear into a tab.
+          </h2>
+        </div>
+        <button class="button button-dark" type="button" data-open-add>
+          Add a GitHub repo! <span aria-hidden="true">↗</span>
+        </button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"
+          ><span></span><span></span><span></span
+        ></span>
+        <span class="brand-copy"
+          ><strong>The Archive</strong
+          ><span>of totally useful Git repos</span></span
+        >
+      </a>
+      <p>Made for curious people and future tabs.</p>
+      <a
+        class="footer-github"
+        href="https://github.com/The-Archive-Of-Totally-Useful-Git-Repos/The-Archive-Of-Totally-Useful-Git-Repos"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Open this project on GitHub <span aria-hidden="true">↗</span></a
+      >
+    </footer>
+
+    <dialog
+      class="request-dialog"
+      id="request-dialog"
+      aria-labelledby="dialog-title"
+    >
+      <form class="request-form" id="request-form">
+        <button
+          class="dialog-close"
+          type="button"
+          aria-label="Close dialog"
+          data-close-dialog
+        >
+          ×
+        </button>
+        <p class="eyebrow" id="dialog-eyebrow">
+          <span class="eyebrow-dot"></span> COMMUNITY REQUEST
+        </p>
+        <h2 id="dialog-title">Add a good one.</h2>
+        <p class="dialog-intro" id="dialog-intro">
+          Choose a shelf and share the repository URL. We'll prepare a GitHub
+          request; after you submit it, Actions opens a pull request for
+          organization members to review.
+        </p>
+
+        <div class="form-field field-category" id="category-field">
+          <label for="request-category">Choose a category <span>*</span></label>
+          <select id="request-category" name="category" required>
+            <option value="" disabled selected>
+              Select one of the five shelves
+            </option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="request-url">GitHub repository URL <span>*</span></label>
+          <input
+            id="request-url"
+            name="url"
+            type="url"
+            placeholder="https://github.com/owner/repo"
+            autocomplete="url"
+            maxlength="200"
+            required>
+          <small
+            >Use the repository's main page — not a file or issue link.</small
+          >
+        </div>
+        <div class="form-field" id="reason-field">
+          <label for="request-reason" id="reason-label"
+            >Why is it worth keeping?
+            <span class="optional-label">OPTIONAL</span></label
+          >
+          <textarea
+            id="request-reason"
+            name="reason"
+            rows="3"
+            maxlength="280"
+            placeholder="A sentence is plenty."
+          ></textarea>
+        </div>
+        <div class="dialog-note">
+          <span aria-hidden="true">↗</span> Suggestions and removals are pull
+          requests. Nothing changes until an organization member approves and
+          merges.
+        </div>
+        <div class="form-actions">
+          <button class="button button-quiet" type="button" data-close-dialog>
+            Cancel
+          </button>
+          <button class="button button-dark" id="request-submit" type="submit">
+            Continue to GitHub <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <noscript
+      ><p class="noscript-note">
+        This archive needs JavaScript to load its repository cards. Please
+        enable JavaScript and reload.
+      </p></noscript
+    >
+  </body>
+</html>

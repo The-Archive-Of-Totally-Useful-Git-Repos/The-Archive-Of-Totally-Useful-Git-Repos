@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-08",
+  "repositories": {
+    "chromium/chromium": { "state": "public", "checkedAt": "2026-12-08" },
+    "google/guava": { "state": "public", "checkedAt": "2026-12-08" },
+    "BurntSushi/ripgrep": { "state": "public", "checkedAt": "2026-12-08" },
+    "3kh0/eaglercraft-1.8": { "state": "public", "checkedAt": "2026-12-08" },
+    "id-Software/DOOM": { "state": "public", "checkedAt": "2026-12-08" },
+    "endless-sky/endless-sky": { "state": "public", "checkedAt": "2026-12-08" },
+    "torvalds/linux": { "state": "public", "checkedAt": "2026-12-08" },
+    "llvm/llvm-project": { "state": "public", "checkedAt": "2026-12-08" },
+    "rust-lang/rust": { "state": "public", "checkedAt": "2026-12-08" },
+    "scratchfoundation/scratch-www": { "state": "public", "checkedAt": "2026-12-08" },
+    "freeCodeCamp/freeCodeCamp": { "state": "public", "checkedAt": "2026-12-08" },
+    "codecrafters-io/build-your-own-x": { "state": "public", "checkedAt": "2026-12-08" },
+    "lhartikk/ArnoldC": { "state": "public", "checkedAt": "2026-12-08" },
+    "justinmeza/lci": { "state": "public", "checkedAt": "2026-12-08" },
+    "angrykoala/awesome-esolangs": { "state": "public", "checkedAt": "2026-12-08" }
+  }
+}
