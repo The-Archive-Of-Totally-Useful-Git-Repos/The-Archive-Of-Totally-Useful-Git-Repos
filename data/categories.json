@@ -1,0 +1,34 @@
+{
+  "categories": [
+    {
+      "id": "seriously-useful",
+      "label": "Seriously Useful",
+      "description": "Tools, libraries, and tiny superpowers that make the internet work better.",
+      "index": "01"
+    },
+    {
+      "id": "seriously-entertaining",
+      "label": "Seriously Entertaining",
+      "description": "Games and playful projects worth a break from the serious stuff.",
+      "index": "02"
+    },
+    {
+      "id": "seriously-huge",
+      "label": "Seriously Huge",
+      "description": "Big, ambitious codebases with entire worlds inside them.",
+      "index": "03"
+    },
+    {
+      "id": "seriously-educational",
+      "label": "Seriously Educational",
+      "description": "Open source that helps you understand how things are made.",
+      "index": "04"
+    },
+    {
+      "id": "seriously-weird",
+      "label": "Seriously Weird",
+      "description": "Gloriously unusual ideas that make you ask, “wait, you can do that?”",
+      "index": "05"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "the-archive-of-totally-useful-git-repos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
