@@ -8,22 +8,6 @@ A small, community-built catalogue of GitHub repositories worth finding again. T
 4. Seriously Educational
 5. Seriously Weird
 
-The ArnoldC example is linked to its live repository, [`lhartikk/ArnoldC`](https://github.com/lhartikk/ArnoldC) (the first character of the owner name is a lowercase **l**). The Eaglercraft example points to [`3kh0/eaglercraft-1.8`](https://github.com/3kh0/eaglercraft-1.8).
-
-## Run the site locally
-
-The website is static and has no runtime dependencies. From the repository root:
-
-```sh
-python3 -m http.server 4173 --bind 0.0.0.0
-```
-
-Open `http://localhost:4173`. To run the built-in validation tests:
-
-```sh
-npm test
-```
-
 ## How contributions work
 
 - **Add:** choose a category and enter a GitHub repository URL with **Add a GitHub repo!**. The site opens a pre-filled issue. Once the issue is submitted, GitHub Actions validates the category and URL, checks that the candidate is publicly visible using an **unauthenticated metadata-only request**, and opens a PR that adds a complete structured record to `data/repositories.json`.
