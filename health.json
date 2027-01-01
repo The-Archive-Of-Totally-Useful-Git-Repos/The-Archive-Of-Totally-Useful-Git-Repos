@@ -1,70 +1,70 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T15:22:52.897Z",
+  "updatedAt": "2027-01-01T15:52:30.828Z",
   "repositories": {
     "BurntSushi/ripgrep": {
       "state": "public",
-      "checkedAt": "2026-12-31"
+      "checkedAt": "2027-01-01"
     },
     "chromium/chromium": {
       "state": "public",
-      "checkedAt": "2026-12-31"
+      "checkedAt": "2027-01-01"
     },
     "Genymobile/scrcpy": {
       "state": "public",
-      "checkedAt": "2026-12-31"
+      "checkedAt": "2027-01-01"
     },
     "google/guava": {
       "state": "public",
-      "checkedAt": "2026-12-31"
+      "checkedAt": "2027-01-01"
     },
     "3kh0/eaglercraft-1.8": {
       "state": "public",
-      "checkedAt": "2026-12-31"
+      "checkedAt": "2027-01-01"
     },
     "endless-sky/endless-sky": {
       "state": "public",
-      "checkedAt": "2026-12-31"
+      "checkedAt": "2027-01-01"
     },
     "id-Software/DOOM": {
       "state": "public",
-      "checkedAt": "2026-12-31"
+      "checkedAt": "2027-01-01"
     },
     "llvm/llvm-project": {
       "state": "public",
-      "checkedAt": "2026-12-31"
+      "checkedAt": "2027-01-01"
     },
     "rust-lang/rust": {
       "state": "public",
-      "checkedAt": "2026-12-31"
+      "checkedAt": "2027-01-01"
     },
     "torvalds/linux": {
       "state": "public",
-      "checkedAt": "2026-12-31"
+      "checkedAt": "2027-01-01"
     },
     "codecrafters-io/build-your-own-x": {
       "state": "public",
-      "checkedAt": "2026-12-31"
+      "checkedAt": "2027-01-01"
     },
     "freeCodeCamp/freeCodeCamp": {
       "state": "public",
-      "checkedAt": "2026-12-31"
+      "checkedAt": "2027-01-01"
     },
     "scratchfoundation/scratch-www": {
       "state": "public",
-      "checkedAt": "2026-12-31"
+      "checkedAt": "2027-01-01"
     },
     "angrykoala/awesome-esolangs": {
       "state": "public",
-      "checkedAt": "2026-12-31"
+      "checkedAt": "2027-01-01"
     },
     "justinmeza/lci": {
       "state": "public",
-      "checkedAt": "2026-12-31"
+      "checkedAt": "2027-01-01"
     },
     "lhartikk/ArnoldC": {
       "state": "public",
-      "checkedAt": "2026-12-31"
+      "checkedAt": "2027-01-01"
     }
   }
 }
